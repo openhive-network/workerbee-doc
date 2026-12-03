@@ -11,6 +11,8 @@ include:
       - '/templates/github_pages.gitlab-ci.yml'
 
 variables:
+  # Runner pool for unprotected refs; protected refs get RUNNER_TRUST=trusted from the protected instance variable
+  RUNNER_TRUST: "untrusted"
   GIT_DEPTH: 0
   GIT_STRATEGY: clone
   GIT_SUBMODULE_STRATEGY: recursive
@@ -28,6 +30,7 @@ default:
   image: ${NODE_TEST_TOOLS_IMAGE}
   tags:
     - public-runner-docker
+    - $RUNNER_TRUST
 
 .pnpm_based_job:
   rules:
@@ -92,6 +95,7 @@ build:
     paths: [ public ]
   tags: # has to be a single runner or cache should be shared between multiple runners
     - data-cache-storage
+    - $RUNNER_TRUST
 
 pages:
   extends: .deployment_base
