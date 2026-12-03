@@ -5,7 +5,7 @@ stages:
 include:
   - template: Workflows/Branch-Pipelines.gitlab-ci.yml
   - project: 'hive/common-ci-configuration'
-    ref: 279b359fc12da8dfc1021644b898440613f4e1f5
+    ref: a5139f2e2ed2918e3ddaff79481e29b96f69d380
     file:
       - '/templates/npm_projects.gitlab-ci.yml'
       - '/templates/github_pages.gitlab-ci.yml'
